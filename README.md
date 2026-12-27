@@ -33,7 +33,7 @@
 node backend/server.js
 ```
 
-然后浏览器打开 **http://localhost:3000**，在「⚙ 设置」里填你的 DeepSeek API Key 即可开始。
+然后浏览器打开 http://localhost:3000，在「⚙ 设置」里填你的 DeepSeek API Key 即可开始。
 
 ## 导入你自己的内容
 
