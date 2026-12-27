@@ -1,0 +1,18 @@
+# 数据库（含用户导入的学习内容，切勿提交到公开仓库）
+database/*.db
+database/*.db-*
+database/*.db-wal
+database/*.db-shm
+
+# 用户自备的资料内容（只保留说明文件）
+data/*
+!data/README.md
+
+# macOS
+.DS_Store
+
+# 依赖（如未来引入）
+node_modules/
+
+# 日志
+*.log

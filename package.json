@@ -1,0 +1,14 @@
+{
+  "name": "ai-learning-system",
+  "version": "0.1.0",
+  "description": "一个「会陪你学习」的个人学习平台：内置 AI 学习教练（DeepSeek），中英双语、八大分类内容管理、文件导入",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "import": "node scripts/import.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "private": true
+}

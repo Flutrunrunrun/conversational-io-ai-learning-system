@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 学习系统</title>
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<!-- ============ 引言：浮在页面上的卡片 ============ -->
+<div id="intro-overlay">
+  <div id="intro-card">
+    <button id="btn-lang-intro" title="Switch language / 切换语言">EN</button>
+    <button id="btn-close-intro" title="关闭">×</button>
+    <div id="intro-title" data-i18n="introTitle">AI 学习系统</div>
+    <div id="intro-body"></div>
+    <div id="intro-footer">
+      <label id="no-again-row">
+        <input type="checkbox" id="no-again-check">
+        <span data-i18n="noAgain">不再弹出（可在设置里重新打开）</span>
+      </label>
+      <button id="btn-start" data-i18n="start">开 始</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 主界面 ============ -->
+<div id="app">
+  <header>
+    <h1 data-i18n="appTitle">AI 学习系统</h1>
+    <div class="header-right">
+      <button id="btn-lang" title="Switch language / 切换语言">EN</button>
+      <button id="btn-contents" data-i18n="contents">📚 内容</button>
+      <button id="btn-settings" data-i18n="settings">⚙ 设置</button>
+    </div>
+  </header>
+  <div id="chat">
+    <div class="empty-hint" id="empty-hint" data-i18n-html="emptyHint">
+      我是你的学习教练。<br>第一次用，请先点右上角「⚙ 设置」填上你的 DeepSeek API Key，<br>然后回来，我们就可以开始了。
+    </div>
+  </div>
+  <div id="input-bar">
+    <textarea id="input" rows="1" data-i18n-ph="inputPlaceholder" placeholder="说点什么，或者告诉我你今天想学什么…"></textarea>
+    <button id="btn-send" data-i18n="send">发送</button>
+  </div>
+</div>
+
+<!-- ============ 设置弹窗 ============ -->
+<div id="settings-overlay">
+  <div id="settings-card">
+    <h2 data-i18n="connectAI">连接 AI</h2>
+    <div class="sub" data-i18n="connectAISub">填上你的 DeepSeek API Key，就能直接在这里聊天。Key 只存在你自己的电脑上（本地数据库），不会上传到任何地方。</div>
+
+    <label data-i18n="apiKeyLabel">DeepSeek API Key</label>
+    <input type="password" id="api-key-input" placeholder="sk-…" autocomplete="off">
+    <button id="btn-save-key" data-i18n="save">保存</button>
+
+    <div class="settings-row">
+      <button id="btn-guide" data-i18n="getKey">❓ 怎么获取 Key</button>
+    </div>
+
+    <button id="btn-reopen-intro" data-i18n="reopenIntro">重新查看引言</button>
+
+    <div id="guide-box">
+      <b data-i18n="guideTitle">获取 DeepSeek API Key（约 3 分钟）：</b><br>
+      <span data-i18n-html="guideStep1">1. 打开 <a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a>，注册 / 登录；</span><br>
+      <span data-i18n="guideStep2">2. 左侧「API Keys」→「创建 API Key」，复制那串 sk- 开头的字符；</span><br>
+      <span data-i18n="guideStep3">3. 粘贴到上面输入框，点「保存」。</span><br>
+      <span data-i18n="guideFee">费用极低（一次对话几分钱都不到），新用户通常有免费额度。</span>
+    </div>
+
+    <button id="btn-close-settings" data-i18n="close">关闭</button>
+  </div>
+</div>
+
+<!-- ============ 内容管理 ============ -->
+<div id="contents-overlay">
+  <div id="contents-card">
+    <div class="contents-header">
+      <h2 data-i18n="contentsTitle">内容管理</h2>
+      <div class="contents-header-right">
+        <button id="btn-import" data-i18n="import">📥 导入</button>
+        <button id="btn-add-content" data-i18n="add">＋ 新增</button>
+        <button id="btn-close-contents" title="关闭">×</button>
+      </div>
+    </div>
+    <div id="add-content-form" style="display:none">
+      <input id="add-title" data-i18n-ph="titlePh" placeholder="标题">
+      <select id="add-category"></select>
+      <textarea id="add-body" data-i18n-ph="contentPh" placeholder="内容"></textarea>
+      <button id="btn-save-content" data-i18n="save">保存</button>
+    </div>
+    <input id="search-input" data-i18n-ph="searchPh" placeholder="搜索标题或内容…">
+    <div id="category-tabs"></div>
+    <div id="contents-list"></div>
+    <div id="pagination"></div>
+  </div>
+</div>
+<input type="file" id="import-input" multiple webkitdirectory accept=".md,.txt" style="display:none">
+
+<script src="scripts/app.js"></script>
+</body>
+</html>
